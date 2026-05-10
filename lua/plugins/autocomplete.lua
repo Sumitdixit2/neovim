@@ -30,8 +30,8 @@ return {
             signature = { enabled = true },
 
             sources = {
-                default = { "lsp", "path", "snippets", "buffer" },
-            },
+      		default = { "minuet", "lsp", "path", "snippets", "buffer" },
+		      },
 
             fuzzy = { implementation = "prefer_rust_with_warning" }
         })
