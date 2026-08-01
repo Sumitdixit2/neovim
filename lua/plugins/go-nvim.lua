@@ -1,0 +1,31 @@
+-- ── go.nvim — Rich Go IDE plugin ─────────────────────────────────────────────
+-- Provides: :GoTest, :GoCoverage, golangci-lint, DAP debugging integration
+-- Uncomment the block below to enable it.
+--
+-- NOTE: requires `gofumpt` and `goimports` (both installed via mason-tool-installer).
+-- Also install `delve` via Mason (:MasonInstall delve) for DAP debugging.
+
+return {
+    -- {
+    --     "ray-x/go.nvim",
+    --     dependencies = {
+    --         "ray-x/guihua.lua",
+    --         "neovim/nvim-lspconfig",
+    --         "nvim-treesitter/nvim-treesitter",
+    --     },
+    --     event = { "CmdlineEnter" },
+    --     ft    = { "go", "gomod" },
+    --     build = ':lua require("go.install").update_all_sync()',
+    --     config = function()
+    --         require("go").setup({
+    --             -- Use gopls managed by mason
+    --             lsp_cfg           = false,  -- don't override our gopls config
+    --             lsp_gofumpt       = true,
+    --             lsp_on_attach     = false,
+    --             dap_debug         = true,   -- enable DAP; needs :MasonInstall delve
+    --             -- Format with goimports on save (conform handles this, set false)
+    --             lsp_document_formatting = false,
+    --         })
+    --     end,
+    -- },
+}
