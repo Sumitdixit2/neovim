@@ -30,16 +30,11 @@ return {
             signature = { enabled = true },
 
             sources = {
-      		default = { "minuet", "lsp", "path", "snippets", "buffer" },
-		      },
+                default = { "lsp", "path", "snippets", "buffer" },
+            },
 
             fuzzy = { implementation = "prefer_rust_with_warning" }
         })
-
-        -- All presets have the following mappings:
-        -- C-space: Open menu or open docs if already open
-        -- C-e: Hide menu
-        -- C-k: Toggle signature help (if signature.enabled = true)
     end,
 
     opts_extend = { "sources.default" }

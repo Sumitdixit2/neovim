@@ -1,10 +1,9 @@
 return {
     {
         "WhoIsSethDaniel/mason-tool-installer.nvim",
-
         config = function()
             require("mason-tool-installer").setup({
-                -- Lua, C/C++, Python, JavaScript, HTML, CSS
+                -- Added prettier for JSON formatting
                 ensure_installed = { "stylua", "clang-format", "black", "prettier" },
             })
         end
@@ -13,7 +12,6 @@ return {
     {
         "stevearc/conform.nvim",
         event = { "BufReadPre", "BufNewFile" },
-
         config = function()
             local conform = require("conform")
             conform.setup({
@@ -25,12 +23,13 @@ return {
                     javascript = { "prettier" },
                     html = { "prettier" },
                     css = { "prettier" },
+                    json = { "prettier" }, -- Added JSON formatting
                 },
             })
 
             vim.keymap.set({ "n", "v" }, "<leader>gf", function()
                 conform.format({ async = true, lsp_fallback = true })
-            end, { desc = "Format Code" }) -- Space g f
+            end, { desc = "Format Code" })
         end
     }
 }
